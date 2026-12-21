@@ -1,0 +1,160 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Rates",
+        "lineageTag": "691a010e-fea0-401a-84d4-37e5e2bbd527",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "lineageTag": "f29e848d-182c-499d-a6a1-79019b7724e9",
+            "summarizeBy": "none",
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "EURUSD",
+            "dataType": "double",
+            "sourceColumn": "EURUSD",
+            "lineageTag": "dd4175ba-5562-48b1-83ea-e4ab32cf8a00",
+            "summarizeBy": "none",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "ChangePct",
+            "dataType": "double",
+            "sourceColumn": "ChangePct",
+            "lineageTag": "b0d6fd6e-457b-4626-a535-378a99a5ec54",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "lineageTag": "ba5d1a06-d908-4f5b-b2f6-2fe6f0d97ec4",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "lineageTag": "ff8e62f6-ce23-4517-8d87-fcc3c69caf9b",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Latest Rate",
+            "expression": [
+              "VAR d = MAX ( Rates[Date] )",
+              "RETURN CALCULATE ( MAX ( Rates[EURUSD] ), Rates[Date] = d )"
+            ],
+            "formatString": "0.0000",
+            "lineageTag": "3baaf7bc-b3cf-48bf-8be0-348c84662cec"
+          },
+          {
+            "name": "Change %",
+            "expression": [
+              "VAR d = MIN ( Rates[Date] )",
+              "VAR first = CALCULATE ( MAX ( Rates[EURUSD] ), Rates[Date] = d )",
+              "RETURN DIVIDE ( [Latest Rate] - first, first )"
+            ],
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "lineageTag": "66e94d36-b75c-4d50-aad8-4ae3dd84798d"
+          },
+          {
+            "name": "High",
+            "expression": [
+              "MAX ( Rates[EURUSD] )"
+            ],
+            "formatString": "0.0000",
+            "lineageTag": "b7e95046-65f7-45e3-b170-e49be84e1f56"
+          },
+          {
+            "name": "Low",
+            "expression": [
+              "MIN ( Rates[EURUSD] )"
+            ],
+            "formatString": "0.0000",
+            "lineageTag": "4b633fb3-a386-4620-b771-ce593de2b07c"
+          },
+          {
+            "name": "Average Rate",
+            "expression": [
+              "AVERAGE ( Rates[EURUSD] )"
+            ],
+            "formatString": "0.0000",
+            "lineageTag": "64395e64-9193-4ec9-a4c4-6758d66cb7ad"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Rates",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // Reads the raw ECB file. If it is not at the RawFile path, a backup copy of the same two columns is used.",
+                "    Backup = \"TIME_PERIOD,OBS_VALUE#(lf)2026-01-02,1.1721#(lf)2026-01-05,1.1664#(lf)2026-01-06,1.1707#(lf)2026-01-07,1.1684#(lf)2026-01-08,1.1675#(lf)2026-01-09,1.1642#(lf)2026-01-12,1.1692#(lf)2026-01-13,1.1654#(lf)2026-01-14,1.1651#(lf)2026-01-15,1.1624#(lf)2026-01-16,1.1617#(lf)2026-01-19,1.1631#(lf)2026-01-20,1.1728#(lf)2026-01-21,1.1739#(lf)2026-01-22,1.1706#(lf)2026-01-23,1.1742#(lf)2026-01-26,1.1836#(lf)2026-01-27,1.1929#(lf)2026-01-28,1.1974#(lf)2026-01-29,1.1968#(lf)2026-01-30,1.1919#(lf)2026-02-02,1.184#(lf)2026-02-03,1.1801#(lf)2026-02-04,1.182#(lf)2026-02-05,1.1798#(lf)2026-02-06,1.1794#(lf)2026-02-09,1.1886#(lf)2026-02-10,1.1894#(lf)2026-02-11,1.19#(lf)2026-02-12,1.1874#(lf)2026-02-13,1.1862#(lf)2026-02-16,1.1855#(lf)2026-02-17,1.1826#(lf)2026-02-18,1.1845#(lf)2026-02-19,1.1753#(lf)2026-02-20,1.1767#(lf)2026-02-23,1.1784#(lf)2026-02-24,1.1777#(lf)2026-02-25,1.1784#(lf)2026-02-26,1.1814#(lf)2026-02-27,1.1805#(lf)2026-03-02,1.1698#(lf)2026-03-03,1.1606#(lf)2026-03-04,1.1649#(lf)2026-03-05,1.1618#(lf)2026-03-06,1.1561#(lf)2026-03-09,1.1555#(lf)2026-03-10,1.1641#(lf)2026-03-11,1.1581#(lf)2026-03-12,1.1547#(lf)2026-03-13,1.1476#(lf)2026-03-16,1.1478#(lf)2026-03-17,1.1531#(lf)2026-03-18,1.15#(lf)2026-03-19,1.1489#(lf)2026-03-20,1.1555#(lf)2026-03-23,1.1596#(lf)2026-03-24,1.1572#(lf)2026-03-25,1.1592#(lf)2026-03-26,1.1539#(lf)2026-03-27,1.1517#(lf)2026-03-30,1.1484#(lf)2026-03-31,1.1498#(lf)2026-04-01,1.1605#(lf)2026-04-02,1.1525#(lf)2026-04-07,1.1557#(lf)2026-04-08,1.1706#(lf)2026-04-09,1.1685#(lf)2026-04-10,1.1711#(lf)2026-04-13,1.1684#(lf)2026-04-14,1.1793#(lf)2026-04-15,1.178#(lf)2026-04-16,1.1782#(lf)2026-04-17,1.1797#(lf)2026-04-20,1.176#(lf)2026-04-21,1.1767#(lf)2026-04-22,1.1733#(lf)2026-04-23,1.1694#(lf)2026-04-24,1.1712#(lf)2026-04-27,1.1749#(lf)2026-04-28,1.168#(lf)2026-04-29,1.1706#(lf)2026-04-30,1.1702#(lf)2026-05-04,1.17#(lf)2026-05-05,1.1686#(lf)2026-05-06,1.1762#(lf)2026-05-07,1.177#(lf)2026-05-08,1.1761#(lf)2026-05-11,1.1765#(lf)2026-05-12,1.1738#(lf)2026-05-13,1.1715#(lf)2026-05-14,1.1702#(lf)2026-05-15,1.1628#(lf)2026-05-18,1.1648#(lf)2026-05-19,1.162#(lf)2026-05-20,1.16#(lf)2026-05-21,1.1599#(lf)2026-05-22,1.1595#(lf)2026-05-25,1.1643#(lf)2026-05-26,1.1634#(lf)2026-05-27,1.1637#(lf)2026-05-28,1.1617#(lf)2026-05-29,1.1644#(lf)2026-06-01,1.1646#(lf)2026-06-02,1.1649#(lf)2026-06-03,1.1614#(lf)2026-06-04,1.164#(lf)2026-06-05,1.164#(lf)2026-06-08,1.154#(lf)2026-06-09,1.1573#(lf)2026-06-10,1.1539#(lf)2026-06-11,1.1537#(lf)2026-06-12,1.1567#(lf)2026-06-15,1.1607#(lf)2026-06-16,1.1594#(lf)2026-06-17,1.1591#(lf)2026-06-18,1.1461#(lf)2026-06-19,1.1467#(lf)2026-06-22,1.1456#(lf)2026-06-23,1.1392#(lf)2026-06-24,1.134#(lf)2026-06-25,1.1342#(lf)2026-06-26,1.1401#(lf)2026-06-29,1.1406#(lf)2026-06-30,1.1394#(lf)2026-07-01,1.1383#(lf)2026-07-02,1.1399#(lf)2026-07-03,1.1448#(lf)2026-07-06,1.1415#(lf)2026-07-07,1.1433#(lf)2026-07-08,1.1404#(lf)2026-07-09,1.1435#(lf)2026-07-10,1.143#(lf)2026-07-13,1.1424#(lf)2026-07-14,1.1405#(lf)2026-07-15,1.1406#(lf)2026-07-16,1.1467#(lf)2026-07-17,1.1435#(lf)2026-07-20,1.1426#(lf)2026-07-21,1.1418#(lf)2026-07-22,1.1408#(lf)2026-07-23,1.1392#(lf)2026-07-24,1.1377#(lf)2026-07-27,1.1389#(lf)2026-07-28,1.1367#(lf)2026-07-29,1.138#(lf)2026-07-30,1.1476#(lf)2026-07-31,1.1485#(lf)2026-08-03,1.1535#(lf)2026-08-04,1.1515#(lf)2026-08-05,1.1554#(lf)2026-08-06,1.1542#(lf)2026-08-07,1.1535#(lf)2026-08-10,1.1555#(lf)2026-08-11,1.154#(lf)2026-08-12,1.1545#(lf)2026-08-13,1.1534#(lf)2026-08-14,1.1567#(lf)2026-08-17,1.1593#(lf)2026-08-18,1.1576#(lf)2026-08-19,1.1605#(lf)2026-08-20,1.1681#(lf)2026-08-21,1.1699#(lf)2026-08-24,1.1664#(lf)2026-08-25,1.1662#(lf)2026-08-26,1.1669#(lf)2026-08-27,1.1645#(lf)2026-08-28,1.1643#(lf)2026-08-31,1.1596#(lf)2026-09-01,1.159#(lf)2026-09-02,1.1578#(lf)2026-09-03,1.1615#(lf)2026-09-04,1.1622#(lf)2026-09-07,1.1622#(lf)2026-09-08,1.1614#(lf)2026-09-09,1.1652#(lf)2026-09-10,1.1616#(lf)2026-09-11,1.1592#(lf)2026-09-14,1.1551#(lf)2026-09-15,1.1539#(lf)2026-09-16,1.1537#(lf)2026-09-17,1.1481#(lf)2026-09-18,1.146#(lf)2026-09-21,1.149#(lf)2026-09-22,1.1463#(lf)2026-09-23,1.1411#(lf)2026-09-24,1.1367#(lf)2026-09-25,1.1403#(lf)2026-09-28,1.1378#(lf)2026-09-29,1.1355#(lf)2026-09-30,1.1355#(lf)2026-10-01,1.1298#(lf)2026-10-02,1.1225#(lf)2026-10-05,1.1204#(lf)2026-10-06,1.1269#(lf)2026-10-07,1.1177#(lf)2026-10-08,1.1186#(lf)2026-10-09,1.1206#(lf)2026-10-12,1.1181#(lf)2026-10-13,1.1188#(lf)2026-10-14,1.1195#(lf)2026-10-15,1.1208#(lf)2026-10-16,1.1253#(lf)2026-10-19,1.1225#(lf)2026-10-20,1.1215#(lf)2026-10-21,1.1234#(lf)2026-10-22,1.1205#(lf)2026-10-23,1.1193#(lf)2026-10-26,1.1188#(lf)2026-10-27,1.115#(lf)2026-10-28,1.1133#(lf)2026-10-29,1.113#(lf)2026-10-30,1.1172#(lf)2026-11-02,1.1216#(lf)2026-11-03,1.1179#(lf)2026-11-04,1.1267#(lf)2026-11-05,1.1224#(lf)2026-11-06,1.1165#(lf)2026-11-09,1.1193#(lf)2026-11-10,1.1214#(lf)2026-11-11,1.1127#(lf)2026-11-12,1.1081#(lf)2026-11-13,1.1052#(lf)2026-11-16,1.1014#(lf)2026-11-17,1.0989#(lf)2026-11-18,1.0968#(lf)2026-11-19,1.0992#(lf)2026-11-20,1.099#(lf)2026-11-23,1.0939#(lf)2026-11-24,1.0963#(lf)2026-11-25,1.0935#(lf)2026-11-26,1.0975#(lf)2026-11-27,1.0957#(lf)2026-11-30,1.0894#(lf)2026-12-01,1.0907#(lf)2026-12-02,1.0856#(lf)2026-12-03,1.0827#(lf)2026-12-04,1.0801#(lf)2026-12-07,1.0865#(lf)2026-12-08,1.0846#(lf)2026-12-09,1.088#(lf)2026-12-10,1.0855#(lf)2026-12-11,1.082#(lf)2026-12-14,1.0754#(lf)2026-12-15,1.0733#(lf)2026-12-16,1.0704#(lf)2026-12-17,1.0711#(lf)2026-12-18,1.0704\",",
+                "    Source = try Csv.Document(Binary.Buffer(File.Contents(RawFile)), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv])",
+                "             otherwise Csv.Document(Text.ToBinary(Backup), [Delimiter = \",\"]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(#\"Promoted Headers\", {\"TIME_PERIOD\", \"OBS_VALUE\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"TIME_PERIOD\", \"Date\"}, {\"OBS_VALUE\", \"EURUSD\"}}),",
+                "    #\"Removed Blanks\" = Table.SelectRows(#\"Renamed Columns\", each [EURUSD] <> null and [EURUSD] <> \"\" and [EURUSD] <> \"NaN\"),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Removed Blanks\", {{\"Date\", type date}, {\"EURUSD\", type number}}, \"en-US\"),",
+                "    #\"Sorted Rows\" = Table.Sort(#\"Changed Type\", {{\"Date\", Order.Ascending}}),",
+                "    RateList = List.Buffer(#\"Sorted Rows\"[EURUSD]),",
+                "    #\"Added Index\" = Table.AddIndexColumn(#\"Sorted Rows\", \"Index\", 0, 1, Int64.Type),",
+                "    #\"Added Previous\" = Table.AddColumn(#\"Added Index\", \"Previous\", each if [Index] = 0 then null else RateList{[Index] - 1}, type number),",
+                "    #\"Added ChangePct\" = Table.AddColumn(#\"Added Previous\", \"ChangePct\", each if [Previous] = null then null else ([EURUSD] - [Previous]) / [Previous], type number),",
+                "    #\"Added Month\" = Table.AddColumn(#\"Added ChangePct\", \"Month\", each Date.ToText([Date], \"MMM\", \"en-US\"), type text),",
+                "    #\"Added MonthNo\" = Table.AddColumn(#\"Added Month\", \"MonthNo\", each Date.Month([Date]), Int64.Type),",
+                "    #\"Removed Columns\" = Table.RemoveColumns(#\"Added MonthNo\", {\"Index\", \"Previous\"})",
+                "in",
+                "    #\"Removed Columns\""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "RawFile",
+        "kind": "m",
+        "expression": "\"C:\\EURUSD\\ECB_EURUSD_2026_raw.csv\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]",
+        "lineageTag": "93df57c9-25b8-440b-94e1-8022f53e8284",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"RawFile\",\"Rates\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

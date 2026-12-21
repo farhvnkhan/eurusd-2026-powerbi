@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "EURUSD_2026"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c0332aa7-f0ae-494a-90a5-589835e62de2"
+  }
+}
