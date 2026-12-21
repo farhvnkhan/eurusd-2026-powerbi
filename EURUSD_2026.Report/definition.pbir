@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../EURUSD_2026.SemanticModel"
+    },
+    "byConnection": null
+  }
+}

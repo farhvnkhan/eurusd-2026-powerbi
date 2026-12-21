@@ -1,0 +1,119 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "ReportSection26e9da7f2a2246e499ec",
+      "displayName": "EUR/USD 2026",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 1000,
+          "width": 820,
+          "height": 50,
+          "config": "{\"name\": \"9c402f31f4b245f9bd88\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 1000, \"width\": 820, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"EUR/USD 2026 \\u2013 how the euro moved against the dollar\", \"textStyle\": {\"fontSize\": \"20pt\", \"color\": \"#1F3A5F\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1060,
+          "y": 10,
+          "z": 2000,
+          "width": 200,
+          "height": 56,
+          "config": "{\"name\": \"aef2c239a2cc463b9c45\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 10, \"z\": 2000, \"width\": 200, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Rates.Month\", \"active\": true}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Month\"}, \"Name\": \"Rates.Month\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Month'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 74,
+          "z": 3000,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"6e07e36ead944fd6bb19\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 74, \"z\": 3000, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Rates.Latest Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Latest Rate\"}, \"Name\": \"Rates.Latest Rate\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F3A5F'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"26D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Latest rate'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D0D7DE'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 332,
+          "y": 74,
+          "z": 4000,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"286238faca134af3a535\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 332, \"y\": 74, \"z\": 4000, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Rates.Change %\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Change %\"}, \"Name\": \"Rates.Change %\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F3A5F'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"26D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Change since 2 Jan'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D0D7DE'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644,
+          "y": 74,
+          "z": 5000,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"c48e8aceb36145f9a231\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 74, \"z\": 5000, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Rates.High\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"High\"}, \"Name\": \"Rates.High\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F3A5F'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"26D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'High'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D0D7DE'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 956,
+          "y": 74,
+          "z": 6000,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"a9e2e80e18a94279b816\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 956, \"y\": 74, \"z\": 6000, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Rates.Low\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Low\"}, \"Name\": \"Rates.Low\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F3A5F'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"26D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Low'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D0D7DE'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 182,
+          "z": 7000,
+          "width": 1240,
+          "height": 250,
+          "config": "{\"name\": \"358ac164e0eb4d038212\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 182, \"z\": 7000, \"width\": 1240, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Rates.Date\", \"active\": true}], \"Y\": [{\"queryRef\": \"Rates.Average Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Date\"}, \"Name\": \"Rates.Date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Average Rate\"}, \"Name\": \"Rates.Average Rate\"}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F3A5F'\"}}}}}}}], \"lineStyles\": [{\"properties\": {\"strokeWidth\": {\"expr\": {\"Literal\": {\"Value\": \"2D\"}}}}}], \"valueAxis\": [{\"properties\": {\"start\": {\"expr\": {\"Literal\": {\"Value\": \"1.05D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Daily ECB rate (USD per 1 EUR)'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 444,
+          "z": 8000,
+          "width": 600,
+          "height": 236,
+          "config": "{\"name\": \"77cc191ffeda47d382b2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 444, \"z\": 8000, \"width\": 600, \"height\": 236}}], \"singleVisual\": {\"visualType\": \"columnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Rates.Month\", \"active\": true}], \"Y\": [{\"queryRef\": \"Rates.Average Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Month\"}, \"Name\": \"Rates.Month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Average Rate\"}, \"Name\": \"Rates.Average Rate\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Month\"}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F3A5F'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"3L\"}}}}}], \"valueAxis\": [{\"properties\": {\"start\": {\"expr\": {\"Literal\": {\"Value\": \"1.05D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average rate by month (higher = better time to swap EUR into USD)'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 636,
+          "y": 444,
+          "z": 9000,
+          "width": 308,
+          "height": 236,
+          "config": "{\"name\": \"0a4c739cde754dabaa27\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 636, \"y\": 444, \"z\": 9000, \"width\": 308, \"height\": 236}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Rates.Date\"}, {\"queryRef\": \"Rates.EURUSD\"}, {\"queryRef\": \"Rates.ChangePct\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Date\"}, \"Name\": \"Rates.Date\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"EURUSD\"}, \"Name\": \"Rates.EURUSD\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"ChangePct\"}, \"Name\": \"Rates.ChangePct\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"ChangePct\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Biggest daily rises'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}",
+          "filters": "[{\"name\": \"380e3e35b74f4794b626\", \"type\": \"Advanced\", \"howCreated\": 1, \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Rates\"}}, \"Property\": \"ChangePct\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"ChangePct\"}}, \"Right\": {\"Literal\": {\"Value\": \"null\"}}}}}}}]}}]"
+        },
+        {
+          "x": 952,
+          "y": 444,
+          "z": 10000,
+          "width": 308,
+          "height": 236,
+          "config": "{\"name\": \"d53617dad7034ff59f9c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 444, \"z\": 10000, \"width\": 308, \"height\": 236}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Rates.Date\"}, {\"queryRef\": \"Rates.EURUSD\"}, {\"queryRef\": \"Rates.ChangePct\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Date\"}, \"Name\": \"Rates.Date\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"EURUSD\"}, \"Name\": \"Rates.EURUSD\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"ChangePct\"}, \"Name\": \"Rates.ChangePct\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"ChangePct\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Biggest daily drops'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}",
+          "filters": "[{\"name\": \"380e3e35b74f4794b626\", \"type\": \"Advanced\", \"howCreated\": 1, \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Rates\"}}, \"Property\": \"ChangePct\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Rates\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"ChangePct\"}}, \"Right\": {\"Literal\": {\"Value\": \"null\"}}}}}}}]}}]"
+        },
+        {
+          "x": 20,
+          "y": 684,
+          "z": 11000,
+          "width": 1240,
+          "height": 30,
+          "config": "{\"name\": \"7af2973c6ac7412891f4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 684, \"z\": 11000, \"width\": 1240, \"height\": 30}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Source: ECB Data Portal, series EXR.D.USD.EUR.SP00.A (ECB reference rate, 2:15 pm CET), 2 Jan \\u2013 18 Dec 2026. No rates on weekends and ECB holidays. Cleaned in Power Query.\", \"textStyle\": {\"fontSize\": \"8pt\", \"color\": \"#6B7280\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ],
+  "filters": "[]"
+}
