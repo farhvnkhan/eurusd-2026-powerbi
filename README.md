@@ -1,6 +1,6 @@
 # EUR/USD 2026 – Power BI report
 
-A one-page Power BI report on how the euro moved against the US dollar in 2026, built from the official ECB daily reference rate.
+How did the euro do against the US dollar in 2026? This one-page Power BI report answers that with the ECB's daily reference rate. It's a practice project, and I'll keep improving it as I learn more Power BI.
 
 ## Data
 
@@ -12,13 +12,13 @@ A one-page Power BI report on how the euro moved against the US dollar in 2026, 
 
 ## Cleaning
 
-- Removed 30 columns that aren't needed, kept date and rate
+- The ECB file has 32 columns. I only needed the date and the rate, so I removed the other 30
 - Changed the date and the rate from text to proper types
-- Checked for blanks and non-normal status values (none found)
+- Checked for blanks and odd status values, and found none
 - Added month, month number and daily % change
 - Mapped the 104 missing days: 100 weekends and 4 ECB holidays (1 Jan, 3 Apr, 6 Apr, 1 May)
 
-The same steps are in Power Query (Transform data → Rates → Applied steps).
+I did the same steps in Power Query too. You can see them under Transform data → Rates → Applied steps.
 
 ## Measures (DAX)
 
